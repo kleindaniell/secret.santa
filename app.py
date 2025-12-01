@@ -24,9 +24,8 @@ def init_db():
 # Inicializa o banco ao iniciar o app
 init_db()
 
-# --- TEMPLATES HTML (Embutidos para facilitar o uso em arquivo único) ---
+# --- TEMPLATES HTML (Limpos e Corrigidos) ---
 
-# CSS Básico para ficar bonito no celular
 CSS = """
 <style>
     body { font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background: #f4f4f9; }
@@ -62,43 +61,43 @@ TEMPLATE_ADMIN = """
 
     <!-- Lista e Sorteio -->
     <div class="card">
-        <h3>2. Participantes ({% raw %}{{ total }}{% endraw %})</h3>
-        {% raw %}{% for p in participantes %}{% endraw %}
+        <h3>2. Participantes ({{ total }})</h3>
+        {% for p in participantes %}
         <div class="list-item">
-            <span>{% raw %}{{ p[1] }}{% endraw %} <small>({% raw %}{{ p[2] }}{% endraw %})</small></span>
-            <a href="/deletar/{% raw %}{{ p[0] }}{% endraw %}" style="color:red; text-decoration:none;">X</a>
+            <span>{{ p[1] }} <small>({{ p[2] }})</small></span>
+            <a href="/deletar/{{ p[0] }}" style="color:red; text-decoration:none;">X</a>
         </div>
-        {% raw %}{% endfor %}{% endraw %}
+        {% endfor %}
         
         <br>
-        {% raw %}{% if total > 1 %}{% endraw %}
+        {% if total > 1 %}
         <form action="/realizar_sorteio" method="POST">
             <button type="submit" class="secondary" onclick="return confirm('Isso vai apagar o sorteio anterior. Continuar?')">🎲 REALIZAR SORTEIO</button>
         </form>
-        {% raw %}{% endif %}{% endraw %}
+        {% endif %}
     </div>
     <br>
 
     <!-- Área de Envio (Só aparece após sorteio) -->
-    {% raw %}{% if sorteio_feito %}{% endraw %}
+    {% if sorteio_feito %}
     <div class="card" style="border: 2px solid #28a745;">
         <h3>3. Enviar Links (Admin)</h3>
         <p>Clique no botão verde para abrir o WhatsApp da pessoa com o link pronto.</p>
-        {% raw %}{% for p in participantes %}{% endraw %}
+        {% for p in participantes %}
         <div class="list-item">
-            <b>{% raw %}{{ p[1] }}{% endraw %}</b>
+            <b>{{ p[1] }}</b>
             <!-- Gera link do WhatsApp API -->
-            <a href="https://wa.me/55{% raw %}{{ p[2] }}{% endraw %}?text=Olá {% raw %}{{ p[1] }}{% endraw %}! Seu amigo secreto foi sorteado. Veja quem você tirou aqui: {% raw %}{{ host_url }}/revelar/{{ p[4] }}{% endraw %}" target="_blank" class="whatsapp-btn">
+            <a href="https://wa.me/55{{ p[2] }}?text=Olá {{ p[1] }}! Seu amigo secreto foi sorteado. Veja quem você tirou aqui: {{ host_url }}/revelar/{{ p[4] }}" target="_blank" class="whatsapp-btn">
                 Enviar WhatsApp 📤
             </a>
         </div>
-        {% raw %}{% endfor %}{% endraw %}
+        {% endfor %}
         <br>
         <form action="/resetar" method="POST">
             <button class="danger" onclick="return confirm('Apagar tudo?')">Resetar Tudo</button>
         </form>
     </div>
-    {% raw %}{% endif %}{% endraw %}
+    {% endif %}
 </body>
 </html>
 """
@@ -109,7 +108,7 @@ TEMPLATE_REVELAR = """
 <head><meta name="viewport" content="width=device-width, initial-scale=1">""" + CSS + """</head>
 <body>
     <div class="card" style="margin-top: 50px;">
-        <h1>🎄 Olá, {% raw %}{{ meu_nome }}{% endraw %}!</h1>
+        <h1>🎄 Olá, {{ meu_nome }}!</h1>
         <p style="text-align:center;">Você está participando do Amigo Secreto.</p>
         
         <button onclick="document.getElementById('segredo').style.display = 'block'; this.style.display = 'none';" style="padding: 20px; font-size: 1.2em;">
@@ -118,7 +117,7 @@ TEMPLATE_REVELAR = """
 
         <div id="segredo" class="reveal-box">
             Você tirou:<br>
-            <strong style="font-size: 1.5em; color: #d63384;">{% raw %}{{ amigo_nome }}{% endraw %}</strong>
+            <strong style="font-size: 1.5em; color: #d63384;">{{ amigo_nome }}</strong>
         </div>
         
         <p style="text-align:center; margin-top:20px; color:#777; font-size:0.8em;">Tire um print para não esquecer!<br>🤫 É segredo!</p>
